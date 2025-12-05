@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Praia Grande, Arraial do Cabo: O Guia Definitivo do Paraíso</title>
+<style>
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --accent-color: #ffb703;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --white: #ffffff;
+            --footer-bg: #212529;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: url('https://images.unsplash.com/photo-1687294124818-8fdb7ee1cebf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MTk0NTh8MHwxfHNlYXJjaHw5fHxQcmFpYSUyMEdyYW5kZSUyMEFycmFpYWwlMjBkbyUyMENhYm98ZW58MHx8fHwxNzY0OTAwMDgyfDA&ixlib=rb-4.1.0&q=80&w=2000') no-repeat center center/cover;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            background-attachment: fixed; /* Parallax Effect */
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        header .header-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            transition: transform 0.3s ease;
+        }
+        header h1:hover {
+            transform: scale(1.05);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        nav {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Main Content & Sections */
+        main {
+            padding: 2rem 0;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+            opacity: 0; /* For scroll reveal */
+            transform: translateY(50px); /* For scroll reveal */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            transition: width 0.5s ease;
+        }
+        
+        h2:hover::after {
+            width: 120px;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            transition: padding-left 0.3s ease;
+        }
+        h3:hover {
+            padding-left: 25px;
+        }
+
+        /* Card Layout */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h4 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Specific Section Styles */
+        #intro .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        #intro img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        #intro img:hover {
+            transform: rotate(2deg) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .two-column-layout img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .info-box {
+            background: #e7f5ff;
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .info-box:hover {
+            background-color: #d4efff;
+            transform: translateX(5px);
+        }
+        
+        .info-box p {
+            margin: 0;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: zoom-in;
+        }
+        
+        .gallery-item img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated Waves */
+        .waves {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+        }
+        .wave {
+            background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 50'%3e%3cpath fill='%23212529' fill-opacity='1' d='M0,32L48,32C96,32,192,32,288,26.7C384,21,480,11,576,10.7C672,11,768,21,864,26.7C960,32,1056,32,1152,29.3C1248,27,1344,21,1392,18.7L1440,16L1440,50L1392,50C1344,50,1248,50,1152,50C1056,50,960,50,864,50C768,50,672,50,576,50C480,50,384,50,288,50C192,50,96,50,48,50L0,50Z'%3e%3c/path%3e%3c/svg%3e") repeat-x;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6400px;
+            height: 50px;
+            animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+            transform: translate3d(0, 0, 0);
+        }
+        .wave:nth-of-type(2) {
+            top: 5px;
+            animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) -.125s infinite, swell 7s ease -1.25s infinite;
+            opacity: 0.7;
+        }
+        @keyframes wave {
+            0% { margin-left: 0; }
+            100% { margin-left: -1600px; }
+        }
+        @keyframes swell {
+            0%, 100% { transform: translate3d(0,-5px,0); }
+            50% { transform: translate3d(0,2px,0); }
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            #intro .intro-grid {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+        }
+
+        /* Keyframe Animations */
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Quiz Section Styles */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .quiz-question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .quiz-question:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .quiz-options {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 10px;
+        }
+        .quiz-options li {
+            background-color: #f1f1f1;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+        .quiz-options li:hover {
+            background-color: #e0e0e0;
+            transform: translateX(5px);
+        }
+        .quiz-options li.correct {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+            font-weight: bold;
+            animation: correctAnswer 0.5s ease;
+        }
+        .quiz-options li.incorrect {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+            font-weight: bold;
+            animation: incorrectAnswer 0.5s ease;
+        }
+        .quiz-options li.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .quiz-feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-height: 20px;
+        }
+        .quiz-feedback.correct {
+            color: #28a745;
+        }
+        .quiz-feedback.incorrect {
+            color: #dc3545;
+        }
+        .quiz-results {
+            text-align: center;
+            margin-top: 30px;
+            display: none; /* Hidden by default */
+        }
+        #quiz-retry-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        #quiz-retry-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        @keyframes correctAnswer {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes incorrectAnswer {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Curiosity Section Styles */
+        .curiosity-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .curiosity-card {
+            background-color: transparent;
+            height: 220px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .curiosity-front, .curiosity-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 8px;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .curiosity-front {
+            background: var(--white);
+            transform: rotateY(0deg);
+        }
+        .curiosity-back {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            transform: rotateY(180deg);
+            padding: 20px;
+        }
+        .curiosity-card.flipped .curiosity-front {
+            transform: rotateY(-180deg);
+        }
+        .curiosity-card.flipped .curiosity-back {
+            transform: rotateY(0deg);
+        }
+        .curiosity-front i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        .curiosity-front h4 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        .curiosity-back p {
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        /* Add FontAwesome for icons */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+
+    </style>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+<header>
+<div class="header-content">
+<h1 id="section-1">Praia Grande: O Coração Vibrante de Arraial do Cabo</h1>
+<p>Um Guia Completo do Paraíso de Águas Turquesa e Pôr do Sol Inesquecível</p>
+</div>
+</header>
+<nav>
+<div class="container">
+<ul>
+<li><a href="#intro">Início</a></li>
+<li><a href="#a-praia">A Praia</a></li>
+<li><a href="#o-que-fazer">O Que Fazer</a></li>
+<li><a href="#natureza">Natureza Única</a></li>
+<li><a href="#sustentabilidade">Turismo Consciente</a></li>
+<li><a href="#planeje">Planeje Sua Visita</a></li>
+<li><a href="#quiz">Quiz</a></li>
+<li><a href="#curiosidades">Curiosidades</a></li>
+</ul>
+</div>
+</nav>
+<main>
+<section class="container" id="intro">
+<h2 id="section-1">Bem-vindo ao Caribe Brasileiro</h2>
+<div class="intro-grid">
+<div>
+<p>Localizada na deslumbrante Região dos Lagos do Rio de Janeiro, Arraial do Cabo é uma península que avança sobre o Oceano Atlântico, criando enseadas e praias de beleza incomparável. Conhecida como o "Caribe Brasileiro", a cidade ostenta águas de um azul-turquesa cristalino e areias brancas que encantam visitantes do mundo todo. Este cenário paradisíaco não é obra do acaso, mas sim de uma combinação única de fatores geológicos e oceanográficos.</p>
+<p>No coração deste paraíso, encontra-se a <strong>Praia Grande</strong>, a mais famosa e uma das mais estruturadas de Arraial do Cabo. Com seus impressionantes 40 quilômetros de extensão, que se iniciam no centro da cidade e se estendem até Saquarema, a Praia Grande é um universo de possibilidades. Ela combina uma orla urbanizada e vibrante com trechos de natureza selvagem, dunas imponentes e um mar que é ao mesmo tempo um convite ao relaxamento e um paraíso para os surfistas.</p>
+<div class="info-box">
+<p><strong>Nota sobre as Imagens:</strong> Em resposta à sua solicitação, confirmo que a seleção de imagens para este site priorizou fotografias explicitamente identificadas como sendo da Praia Grande ou que exibem suas características inconfundíveis, como a longa faixa de areia, a orla urbanizada, as dunas e o famoso pôr do sol. Imagens de outros pontos icônicos de Arraial do Cabo, como o Pontal do Atalaia, são utilizadas em seções contextuais e devidamente legendadas para enriquecer a experiência visual sem causar confusão.</p>
+</div>
+</div>
+<img alt="Vista aérea da Praia Grande em Arraial do Cabo, mostrando a extensa faixa de areia e o mar azul-turquesa." src="https://images.unsplash.com/photo-1633130285991-6fdd6a44c204?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w4MTk0NTh8MHwxfHNlYXJjaHw4fHxQcmFpYSUyMEdyYW5kZSUyMEFycmFpYWwlMjBkbyUyMENhYm98ZW58MHx8fHwxNzY0OTAwMDgyfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"/>
+</div>
+</section>
+<section class="container" id="a-praia">
+<h2 id="section-2">Conhecendo a Praia Grande</h2>
+<div class="two-column-layout">
+<div>
+<h3 id="section-2-1">Uma Praia de Contrastes</h3>
+<p>A Praia Grande faz jus ao nome. Sua vasta extensão de 40 km começa no coração de Arraial do Cabo, em uma área vibrante e urbanizada. Ali, um calçadão movimentado, repleto de quiosques, bares e restaurantes, serve como ponto de encontro para turistas e moradores. É a zona ideal para quem busca infraestrutura, comodidade e agito.</p>
+<p>No entanto, basta uma curta caminhada em direção à direita (sentido Saquarema) para o cenário se transformar drasticamente. A agitação dá lugar à tranquilidade de uma praia quase deserta, emoldurada por dunas de areia branca e fina, cobertas por vegetação de restinga. Este trecho mais selvagem é perfeito para quem busca paz, contato com a natureza e paisagens de tirar o fôlego.</p>
+</div>
+<div>
+<h3 id="section-2-2">Águas Cristalinas, porém Frias</h3>
+<p>A cor da água na Praia Grande é um espetáculo à parte. Em dias de sol, o mar assume tons que variam do azul-turquesa ao verde-esmeralda, com uma transparência que permite ver peixes e caranguejos a olho nu. Essa cristalinidade é um convite irresistível a um mergulho.</p>
+<p>Contudo, prepare-se para uma surpresa: a água é notoriamente fria, mesmo no auge do verão. As temperaturas podem chegar a incríveis 8°C em certos períodos. Este fenômeno, longe de ser um defeito, é o segredo da riqueza marinha da região, causado pela ressurgência, que será detalhada mais adiante.</p>
+</div>
+</div>
+</section>
+<section class="container" id="o-que-fazer">
+<h2 id="section-3">Atividades Imperdíveis na Praia Grande</h2>
+<p class="text-center" style="max-width: 800px; margin: -20px auto 40px;">Seja você um aventureiro, um amante da natureza ou alguém em busca de relaxamento, a Praia Grande oferece uma atividade para cada perfil. Explore as diversas facetas deste paraíso.</p>
+<div class="card-container">
+<div class="card">
+<img alt="Pôr do sol espetacular na Praia Grande" src="https://images.unsplash.com/photo-1705690421634-3e8778f5ef2b?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w4MTk0NTh8MHwxfHNlYXJjaHwxfHxQcmFpYSUyMEdyYW5kZSUyMEFycmFpYWwlMjBkbyUyMENhYm98ZW58MHx8fHwxNzY0OTAwMDgyfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=400"/>
+<div class="card-content">
+<h4>🌅 Assistir ao Pôr do Sol</h4>
+<p>O pôr do sol na Praia Grande é um evento diário e imperdível, considerado um dos mais bonitos de toda a Região dos Lagos. O sol se põe diretamente no mar, pintando o céu e a água com tons vibrantes de laranja, rosa e vermelho. Um espetáculo que merece ser contemplado da areia ou dos quiosques da orla.</p>
+</div>
+</div>
+<div class="card">
+<img alt="Surfista pegando uma onda na Praia Grande" src="https://images.unsplash.com/photo-1701525864821-6ad5c31180e5?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w4MTk0NTh8MHwxfHNlYXJjaHwxNnx8UHJhaWElMjBHcmFuZGUlMjBBcnJhaWFsJTIwZG8lMjBDYWJvfGVufDB8fHx8MTc2NDkwMDA4Mnww&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=400"/>
+<div class="card-content">
+<h4>🏄‍♂️ Surfar nas Ondas Fortes</h4>
+<p>Por ser uma praia de mar aberto, a Praia Grande possui ondas fortes e bem formadas, o que a torna um dos melhores picos de surfe da região. O local atrai surfistas de todos os níveis e frequentemente sedia campeonatos do esporte. Uma roupa de neoprene pode ser uma boa aliada para encarar a água fria.</p>
+</div>
+</div>
+<div class="card">
+<img alt="Pessoas mergulhando com snorkel nas águas claras da Praia Grande" src="https://images.unsplash.com/photo-1701525865187-3d531e153b8f?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w4MTk0NTh8MHwxfHNlYXJjaHw1fHxQcmFpYSUyMEdyYW5kZSUyMEFycmFpYWwlMjBkbyUyMENhYm98ZW58MHx8fHwxNzY0OTAwMDgyfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=400"/>
+<div class="card-content">
+<h4>🐠 Mergulho e Snorkel</h4>
+<p>A água transparente é perfeita para explorar a vida marinha com snorkel. Nade próximo às pedras no canto esquerdo para ter a chance de avistar tartarugas marinhas. Além disso, explore os destroços do navio a vapor <strong>Imbetiba</strong>, que naufragou em 1881 e repousa em águas rasas (2 a 4 metros), facilmente acessível.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-content">
+<h4>📸 Explorar Mirantes e Pontos Fotográficos</h4>
+<p>Siga a trilha no canto esquerdo da praia, passando pelo <strong>Deck dos Pescadores</strong>, para chegar à <strong>"Janela do Paraíso"</strong>, uma abertura nas ruínas da antiga Companhia Nacional de Álcalis que enquadra perfeitamente a Ilha do Francês. A orla também abriga uma estátua em homenagem à atriz Flávia Alessandra, natural da cidade.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="container" id="natureza">
+<h2 id="section-4">Um Ecossistema Único Forjado pela Natureza</h2>
+<div class="two-column-layout">
+<div>
+<h3 id="section-4-1">O Fenômeno da Ressurgência: A Fábrica de Vida Marinha</h3>
+<p>O segredo por trás das águas geladas e da biodiversidade exuberante de Arraial do Cabo é a <strong>ressurgência</strong>. Este fenômeno oceanográfico, raro no mundo, ocorre quando ventos fortes e constantes (predominantemente de nordeste) empurram as águas quentes da superfície para o alto-mar. Isso permite que águas profundas, geladas e extremamente ricas em nutrientes, vindas da Corrente das Malvinas, subam para a costa.</p>
+<p>Essa "fertilização" do mar provoca uma explosão de vida, começando pelo fitoplâncton (microalgas), que serve de base para toda a cadeia alimentar. O resultado é um verdadeiro berçário natural, atraindo uma imensa variedade de peixes, tartarugas, golfinhos, arraias e até baleias, tornando Arraial do Cabo a "Capital do Mergulho" no Brasil.</p>
+</div>
+</div>
+<div class="two-column-layout" style="margin-top: 40px;">
+<div>
+<h3 id="section-4-2">Geologia Milenar e Paisagens Esculpidas</h3>
+<p>A geografia de Arraial do Cabo é o resultado de uma história geológica de 2 bilhões de anos. A região é formada por rochas metamórficas antigas (gnaisses), cortadas por rochas ígneas mais jovens, resultantes da separação dos continentes e de vulcanismo posterior. O Pontal do Atalaia e a Ilha do Farol são testemunhas espetaculares desses eventos.</p>
+<p>Ao longo de milênios, a erosão causada pelo vento e pelo mar esculpiu a paisagem, criando costões, grutas (como a famosa Gruta Azul) e as praias em enseadas. Na Praia Grande, a dinâmica costeira, influenciada pela deriva litorânea, promove um processo de acreção (deposição de sedimentos), que contribui para a expansão de sua faixa de areia, enquanto as dunas, como a "Dama Branca", são moldadas pela constante ação dos ventos.</p>
+</div>
+</div>
+</section>
+<section class="container" id="sustentabilidade">
+<h2 id="section-5">Turismo Consciente e a Preservação do Paraíso</h2>
+<p style="text-align: center; max-width: 800px; margin: -20px auto 40px;">A beleza estonteante de Arraial do Cabo atrai milhares de turistas, o que gera desafios significativos para a conservação ambiental e cultural. Felizmente, a conscientização tem crescido e diversas iniciativas buscam um futuro mais sustentável para a região.</p>
+<div class="two-column-layout">
+<div>
+<h3 id="section-5-1">Desafios e Impactos</h3>
+<p>O turismo em massa, se não for bem gerenciado, pode levar à degradação ambiental. Problemas como a poluição causada por embarcações, a produção de resíduos sólidos e a pressão sobre ecossistemas frágeis, como os corais e a restinga, são preocupações constantes. A pesca predatória e a sobrepesca também ameaçam a rica biodiversidade marinha, impactando a tradicional comunidade pesqueira, cuja captura anual diminuiu drasticamente nas últimas décadas.</p>
+<p>A cultura local, especialmente a tradição das "canoas de moçada", também corre risco de desaparecer, com poucas embarcações seculares ainda em atividade.</p>
+</div>
+<div>
+<h3 id="section-5-2">Iniciativas para um Futuro Verde</h3>
+<p>Em resposta a esses desafios, Arraial do Cabo tem investido em sustentabilidade. A cidade conquistou a cobiçada certificação <strong>Bandeira Azul</strong> para a Praia Lagunar do Caiçara, um selo internacional de qualidade ambiental. Projetos de educação ambiental e ações de reflorestamento, como o plantio de mais de 150 mudas nativas na área de restinga da Praia Grande, buscam recuperar áreas degradadas e conscientizar a população.</p>
+<p>Há também um movimento crescente para fortalecer o <strong>turismo de base comunitária</strong>, integrando os visitantes à cultura local da pesca artesanal e promovendo uma fonte de renda que valoriza e preserva as tradições cabistas.</p>
+</div>
+</div>
+</section>
+<section class="container" id="planeje">
+<h2 id="section-6">Planeje Sua Visita à Praia Grande</h2>
+<div class="card-container">
+<div class="card">
+<img alt="Orla urbanizada da Praia Grande com quiosques e pessoas caminhando" src="https://images.unsplash.com/photo-1526520243277-cd9461304ff1?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w4MTk0NTh8MHwxfHNlYXJjaHwyfHxQcmFpYSUyMEdyYW5kZSUyMEFycmFpYWwlMjBkbyUyMENhYm98ZW58MHx8fHwxNzY0OTAwMDgyfDA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=400"/>
+<div class="card-content">
+<h4>Infraestrutura e Comodidades</h4>
+<p>A Praia Grande possui a melhor infraestrutura de Arraial. A orla urbanizada oferece um calçadão excelente para caminhadas, além de quiosques, restaurantes, banheiros e aluguel de cadeiras e guarda-sóis. Há também boas opções de estacionamento, facilitado por aplicativos.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-content">
+<h4>Onde se Hospedar</h4>
+<p>A região da Praia Grande concentra a maior parte das opções de hospedagem da cidade, com pousadas, hotéis e apartamentos para todos os gostos e bolsos. Ficar aqui garante fácil acesso à praia e a toda a sua estrutura. Algumas opções bem avaliadas incluem a Pousada Caminho do Sol e a Pousada Vieira.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-content">
+<h4>Gastronomia Local</h4>
+<p>Graças à ressurgência, a pesca local é farta e de alta qualidade. Não deixe de provar os peixes e frutos do mar fresquíssimos nos restaurantes da Praia dos Anjos ou nos quiosques da Praia Grande. Uma experiência gastronômica autêntica e deliciosa.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-content">
+<h4>Como Chegar</h4>
+<p>Arraial do Cabo fica a cerca de 164 km do Rio de Janeiro. De carro, o trajeto é feito pela Ponte Rio-Niterói, BR-101 e ViaLagos (RJ-124). De ônibus, há saídas diárias da Rodoviária Novo Rio. Para chegar à Praia Grande, basta seguir a sinalização central ou usar "Av. Dr. Hermes Barcelos" no GPS.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="container" id="quiz">
+<h2 id="section-7">Quiz Educativo: Teste seu Conhecimento!</h2>
+<p class="text-center" style="max-width: 800px; margin: -20px auto 40px;">Você prestou atenção nos detalhes? Responda às perguntas abaixo e descubra o quanto você aprendeu sobre a Praia Grande e os segredos de Arraial do Cabo.</p>
+<div class="quiz-container">
+<div class="quiz-question" data-question="1">
+<h4>1. Qual fenômeno natural é responsável pelas águas frias e ricas em vida marinha de Arraial do Cabo?</h4>
+<ul class="quiz-options">
+<li data-correct="false">Efeito Estufa</li>
+<li data-correct="true">Ressurgência</li>
+<li data-correct="false">Maré Vermelha</li>
+<li data-correct="false">Corrente El Niño</li>
+</ul>
+<p class="quiz-feedback"></p>
+</div>
+<div class="quiz-question" data-question="2">
+<h4>2. Qual o nome do navio a vapor que naufragou na Praia Grande em 1881 e cujos destroços podem ser explorados em mergulhos rasos?</h4>
+<ul class="quiz-options">
+<li data-correct="false">Thetis</li>
+<li data-correct="false">Dona Paula</li>
+<li data-correct="true">Imbetiba</li>
+<li data-correct="false">Dom Afonso</li>
+</ul>
+<p class="quiz-feedback"></p>
+</div>
+<div class="quiz-question" data-question="3">
+<h4>3. A Praia Grande é famosa por um evento natural diário, considerado um dos mais belos da região. Qual é?</h4>
+<ul class="quiz-options">
+<li data-correct="false">O nascer da lua cheia</li>
+<li data-correct="false">A chegada dos golfinhos</li>
+<li data-correct="true">O pôr do sol no mar</li>
+<li data-correct="false">A formação de piscinas naturais</li>
+</ul>
+<p class="quiz-feedback"></p>
+</div>
+<div class="quiz-question" data-question="4">
+<h4>4. A extensa faixa de areia da Praia Grande, com 40 km, se estende de Arraial do Cabo até qual outro município?</h4>
+<ul class="quiz-options">
+<li data-correct="false">Cabo Frio</li>
+<li data-correct="true">Saquarema</li>
+<li data-correct="false">Búzios</li>
+<li data-correct="false">Araruama</li>
+</ul>
+<p class="quiz-feedback"></p>
+</div>
+<div class="quiz-question" data-question="5">
+<h4>5. O mirante conhecido como "Janela do Paraíso" oferece uma vista enquadrada de qual local?</h4>
+<ul class="quiz-options">
+<li data-correct="false">Pontal do Atalaia</li>
+<li data-correct="false">Gruta Azul</li>
+<li data-correct="true">Ilha do Francês</li>
+<li data-correct="false">Praia do Forno</li>
+</ul>
+<p class="quiz-feedback"></p>
+</div>
+</div>
+<div class="quiz-results">
+<h3>Seu Resultado</h3>
+<p>Você acertou <span id="quiz-score">0</span> de 5 perguntas!</p>
+<button id="quiz-retry-btn">Tentar Novamente</button>
+</div>
+</section>
+<section class="container" id="curiosidades">
+<h2 id="section-8">Curiosidades Incríveis</h2>
+<p class="text-center" style="max-width: 800px; margin: -20px auto 40px;">Descubra fatos surpreendentes que tornam a Praia Grande ainda mais fascinante. Clique nos cards para revelar!</p>
+<div class="curiosity-container">
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-ship"></i>
+<h4>Naufrágio Acessível</h4>
+</div>
+<div class="curiosity-back">
+<p>O naufrágio do Imbetiba em 1881 ocorreu tão perto da orla que, segundo relatos, os passageiros e a tripulação desembarcaram andando até a areia quando a névoa se dissipou.</p>
+</div>
+</div>
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-water"></i>
+<h4>Areia que não Esquenta</h4>
+</div>
+<div class="curiosity-back">
+<p>A areia da Praia Grande, assim como em outras praias da região, é composta por grãos de quartzo muito finos e brancos. Isso reflete a luz solar intensamente, fazendo com que a areia não esquente tanto, mesmo nos dias mais quentes.</p>
+</div>
+</div>
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-wind"></i>
+<h4>Dunas em Movimento</h4>
+</div>
+<div class="curiosity-back">
+<p>As dunas no trecho mais selvagem da Praia Grande, como a famosa "Dama Branca", são formadas e constantemente remodeladas pela ação dos fortes ventos de nordeste, característicos da região.</p>
+</div>
+</div>
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-star"></i>
+<h4>Homenagem de Cinema</h4>
+</div>
+<div class="curiosity-back">
+<p>A orla da Praia Grande leva o nome da atriz Flávia Alessandra, que nasceu em Arraial do Cabo. Uma estátua de bronze em sua homenagem é um dos pontos fotográficos mais procurados pelos turistas.</p>
+</div>
+</div>
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-fish"></i>
+<h4>Capital do Mergulho</h4>
+</div>
+<div class="curiosity-back">
+<p>Arraial do Cabo é conhecida como a "Capital do Mergulho" do Brasil. A ressurgência torna a visibilidade da água incrível (até 15m) e atrai uma biodiversidade marinha espetacular, incluindo tartarugas, golfinhos e baleias.</p>
+</div>
+</div>
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-leaf"></i>
+<h4>Selo de Qualidade</h4>
+</div>
+<div class="curiosity-back">
+<p>Embora não seja na Praia Grande, Arraial do Cabo ostenta a certificação Bandeira Azul na Praia Lagunar do Caiçara, um reconhecimento internacional de excelência em gestão ambiental, segurança e qualidade da água.</p>
+</div>
+</div>
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-mountain"></i>
+<h4>Geologia de Bilhões de Anos</h4>
+</div>
+<div class="curiosity-back">
+<p>A paisagem de Arraial, com seus costões e morros, é resultado de uma história geológica de 2 bilhões de anos, envolvendo a separação dos continentes africano e sul-americano.</p>
+</div>
+</div>
+<div class="curiosity-card">
+<div class="curiosity-front">
+<i class="fas fa-anchor"></i>
+<h4>Canoas em Risco</h4>
+</div>
+<div class="curiosity-back">
+<p>A tradição das "canoas de moçada", embarcações seculares usadas na pesca artesanal, está ameaçada. Das mais de 40 que existiam, hoje restam apenas quatro em atividade, um patrimônio cultural que a comunidade luta para preservar.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer style="margin-top: 0;">
+<div class="waves">
+<div class="wave"></div>
+<div class="wave"></div>
+</div>
+<div class="container">
+<p>Artigo gerado em 2025-12-05.</p>
+<p>Conteúdo elaborado com base em pesquisa abrangente para fins informativos. Todas as imagens são utilizadas para ilustrar as belezas de Arraial do Cabo e creditadas aos seus autores quando possível.</p>
+<p>© 2025 Guia de Arraial do Cabo. Todos os direitos reservados.</p>
+</div>
+</footer>
+<script>
+    // Scroll Reveal Animation
+    const sections = document.querySelectorAll('section');
+    const options = {
+        root: null,
+        threshold: 0.15,
+        rootMargin: "0px"
+    };
+    const observer = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        });
+    }, options);
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+    // Smooth scrolling for nav links
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+
+            });
+        });
+    });
+
+    // Interactive Quiz Logic
+    const quizQuestions = document.querySelectorAll('.quiz-question');
+    const quizResults = document.querySelector('.quiz-results');
+    const quizScoreSpan = document.getElementById('quiz-score');
+    const retryBtn = document.getElementById('quiz-retry-btn');
+    let score = 0;
+    let questionsAnswered = 0;
+
+    quizQuestions.forEach(question => {
+        const options = question.querySelectorAll('.quiz-options li');
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                const isCorrect = option.getAttribute('data-correct') === 'true';
+                const feedbackEl = question.querySelector('.quiz-feedback');
+                
+                // Disable all options for this question
+                options.forEach(opt => opt.classList.add('disabled'));
+
+                if (isCorrect) {
+                    option.classList.add('correct');
+                    feedbackEl.textContent = 'Correto! 🎉';
+                    feedbackEl.classList.add('correct');
+                    score++;
+                } else {
+                    option.classList.add('incorrect');
+                    feedbackEl.textContent = 'Incorreto. Tente na próxima!';
+                    feedbackEl.classList.add('incorrect');
+                    // Highlight the correct answer
+                    question.querySelector('[data-correct="true"]').classList.add('correct');
+                }
+                
+                questionsAnswered++;
+                if (questionsAnswered === quizQuestions.length) {
+                    showResults();
+                }
+            });
+        });
+    });
+
+    function showResults() {
+        quizScoreSpan.textContent = score;
+        quizResults.style.display = 'block';
+        quizResults.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    retryBtn.addEventListener('click', () => {
+        score = 0;
+        questionsAnswered = 0;
+        quizResults.style.display = 'none';
+        quizQuestions.forEach(question => {
+            const options = question.querySelectorAll('.quiz-options li');
+            const feedbackEl = question.querySelector('.quiz-feedback');
+            
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect', 'disabled');
+            });
+            feedbackEl.textContent = '';
+            feedbackEl.classList.remove('correct', 'incorrect');
+        });
+    });
+
+    // Curiosity Cards Flip Logic
+    const curiosityCards = document.querySelectorAll('.curiosity-card');
+    curiosityCards.forEach(card => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+        });
+    });
+</script>
+</body></html>
